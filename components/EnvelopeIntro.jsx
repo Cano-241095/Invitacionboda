@@ -32,9 +32,9 @@ export default function EnvelopeIntro({
         <Image
           src="/images/hero.webp"
           alt=""
-          layout="fill"
-          objectFit="cover"
-          objectPosition="center 30%"
+          fill
+          sizes="100vw"
+          style={{ objectFit: 'cover', objectPosition: 'center 30%' }}
           priority
           quality={65}
         />

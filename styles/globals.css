@@ -524,6 +524,13 @@ button {
   filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45));
 }
 
+.hero__emblem img,
+.ornament-divider img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 .hero__scroll {
   display: inline-flex;
   flex-direction: column;

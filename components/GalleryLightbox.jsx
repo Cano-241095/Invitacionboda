@@ -57,8 +57,8 @@ export default function GalleryLightbox() {
             <Image
               src={photo.src}
               alt={photo.alt}
-              layout="fill"
-              objectFit="cover"
+              fill
+              style={{ objectFit: 'cover' }}
               sizes="(max-width: 640px) 46vw, 220px"
               loading="lazy"
             />
@@ -101,8 +101,8 @@ export default function GalleryLightbox() {
                   key={activePhoto.src}
                   src={activePhoto.src}
                   alt={activePhoto.alt}
-                  layout="fill"
-                  objectFit="contain"
+                  fill
+                  style={{ objectFit: 'contain' }}
                   sizes="(max-width: 780px) 92vw, 780px"
                   priority
                 />

@@ -148,9 +148,9 @@ export default function Home() {
               <Image
                 src="/images/hero.webp"
                 alt="Diana y Ezequiel en el bosque"
-                layout="fill"
-                objectFit="cover"
-                objectPosition="center 28%"
+                fill
+                sizes="100vw"
+                style={{ objectFit: 'cover', objectPosition: 'center 28%' }}
                 priority
                 quality={82}
               />
