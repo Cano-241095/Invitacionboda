@@ -91,6 +91,7 @@ const INVITADOS_LIST = [
   { familia: 'Benítez Martínez', invitados: '4', codigo: '544benmar', tipo: 'Familia', novio: false },
   { familia: 'Brenda Carina', invitados: '2', codigo: '552brecar', tipo: '', novio: false },
   { familia: 'Ruby Mayren', invitados: '2', codigo: '562rubmay', tipo: '', novio: false },
+  { familia: 'Cano Gongora', invitados: '3', codigo: '573cangon', tipo: 'Familia', novio: false },
 ];
 
 export const INVITADOS_BY_CODE = INVITADOS_LIST.reduce((acc, item) => {

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import { GALLERY_PHOTOS } from '../data/invitados';
 import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from './Icons';
@@ -66,59 +67,72 @@ export default function GalleryLightbox() {
         ))}
       </div>
 
-      {activePhoto && (
-        <div
-          className="lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Galería de momentos"
-          onClick={close}
-        >
-          <button
-            type="button"
-            className="lightbox__close"
+      {activePhoto &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            className="lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Galería de momentos"
             onClick={close}
-            aria-label="Cerrar foto"
           >
-            <CloseIcon size={22} />
-          </button>
+            <button
+              type="button"
+              className="lightbox__close"
+              onClick={(e) => {
+                e.stopPropagation();
+                close();
+              }}
+              aria-label="Cerrar foto"
+            >
+              <CloseIcon size={22} />
+            </button>
 
-          <div className="lightbox__stage" onClick={(e) => e.stopPropagation()}>
-            <div className="lightbox__frame">
-              <Image
-                src={activePhoto.src}
-                alt={activePhoto.alt}
-                width={activePhoto.width}
-                height={activePhoto.height}
-                objectFit="contain"
-                priority
-              />
-            </div>
+            <div className="lightbox__stage" onClick={(e) => e.stopPropagation()}>
+              <div
+                className="lightbox__frame"
+                style={{
+                  aspectRatio: `${activePhoto.width} / ${activePhoto.height}`,
+                  width: `min(calc(100vw - 2.5rem), 780px, calc(72vh * ${activePhoto.width} / ${activePhoto.height}))`,
+                }}
+              >
+                <Image
+                  key={activePhoto.src}
+                  src={activePhoto.src}
+                  alt={activePhoto.alt}
+                  layout="fill"
+                  objectFit="contain"
+                  sizes="(max-width: 780px) 92vw, 780px"
+                  priority
+                />
+              </div>
 
-            <div className="lightbox__controls">
-              <button
-                type="button"
-                className="lightbox__nav"
-                onClick={showPrev}
-                aria-label="Foto anterior"
-              >
-                <ChevronLeftIcon size={24} />
-              </button>
-              <span className="lightbox__counter">
-                {selectedIndex + 1} / {GALLERY_PHOTOS.length}
-              </span>
-              <button
-                type="button"
-                className="lightbox__nav"
-                onClick={showNext}
-                aria-label="Foto siguiente"
-              >
-                <ChevronRightIcon size={24} />
-              </button>
+              <div className="lightbox__controls">
+                <button
+                  type="button"
+                  className="lightbox__nav"
+                  onClick={showPrev}
+                  aria-label="Foto anterior"
+                >
+                  <ChevronLeftIcon size={24} />
+                </button>
+                <span className="lightbox__counter">
+                  {selectedIndex + 1} / {GALLERY_PHOTOS.length}
+                </span>
+                <button
+                  type="button"
+                  className="lightbox__nav"
+                  onClick={showNext}
+                  aria-label="Foto siguiente"
+                >
+                  <ChevronRightIcon size={24} />
+                </button>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </div>
   );
 }
